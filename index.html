@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Minecraft Server Voting</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Orbitron:700|Roboto:400,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #0f2027 0%, #2c5364 100%);
+            font-family: 'Roboto', sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .header {
+            text-align: center;
+            padding: 60px 20px 30px 20px;
+            background: rgba(20, 20, 20, 0.85);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            position: relative;
+            z-index: 2;
+        }
+        .header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            letter-spacing: 4px;
+            color: #00ffe7;
+            text-shadow: 0 0 20px #00ffe7, 0 0 40px #0f2027;
+            animation: pulse 2s infinite;
+        }
+        .header p {
+            font-size: 1.2rem;
+            color: #b0eaff;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+        @keyframes pulse {
+            0% { text-shadow: 0 0 20px #00ffe7, 0 0 40px #0f2027; }
+            50% { text-shadow: 0 0 40px #00ffe7, 0 0 80px #0f2027; }
+            100% { text-shadow: 0 0 20px #00ffe7, 0 0 40px #0f2027; }
+        }
+        .vote-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+        .vote-card {
+            background: rgba(34, 34, 34, 0.95);
+            border-radius: 18px;
+            box-shadow: 0 4px 24px 0 rgba(0,255,231,0.15);
+            padding: 32px 24px;
+            width: 320px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #00ffe7;
+            animation: fadeInUp 1s;
+        }
+        .vote-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 32px 0 #00ffe7;
+            border-color: #fff;
+        }
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(40px);}
+            100% { opacity: 1; transform: translateY(0);}
+        }
+        .vote-card i {
+            font-size: 2.5rem;
+            color: #00ffe7;
+            margin-bottom: 18px;
+            animation: spin 2s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg);}
+            100% { transform: rotate(360deg);}
+        }
+        .vote-card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+        .vote-card p {
+            color: #b0eaff;
+            font-size: 1rem;
+            margin-bottom: 24px;
+        }
+        .vote-btn {
+            background: linear-gradient(90deg, #00ffe7 0%, #007cf0 100%);
+            color: #222;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            padding: 12px 32px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px 0 #00ffe7;
+            transition: background 0.3s, color 0.3s;
+        }
+        .vote-btn:hover {
+            background: linear-gradient(90deg, #007cf0 0%, #00ffe7 100%);
+            color: #fff;
+        }
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(20, 20, 20, 0.85);
+            color: #b0eaff;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            margin-top: 40px;
+            z-index: 2;
+            position: relative;
+        }
+        /* Dramatic glowing lines */
+        .glow-lines {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .glow-lines span {
+            position: absolute;
+            display: block;
+            width: 2px;
+            height: 100vh;
+            background: linear-gradient(180deg, #00ffe7 0%, transparent 100%);
+            opacity: 0.3;
+            filter: blur(2px);
+            animation: moveLine 6s linear infinite;
+        }
+        .glow-lines span:nth-child(1) { left: 10%; animation-delay: 0s;}
+        .glow-lines span:nth-child(2) { left: 30%; animation-delay: 2s;}
+        .glow-lines span:nth-child(3) { left: 60%; animation-delay: 4s;}
+        .glow-lines span:nth-child(4) { left: 80%; animation-delay: 1s;}
+        @keyframes moveLine {
+            0% { top: -100px;}
+            100% { top: 100vh;}
+        }
+        /* Responsive */
+        @media (max-width: 900px) {
+            .vote-section { flex-direction: column; align-items: center; gap: 24px;}
+            .vote-card { width: 90%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-lines">
+        <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="header">
+        <h1>Vote for Our Minecraft Server</h1>
+        <p>Support us and earn epic rewards! Choose your favorite voting site below.</p>
+    </div>
+    <div class="vote-section">
+        <div class="vote-card">
+            <i class="fa-solid fa-cube"></i>
+            <h2>MinecraftServers.org</h2>
+            <p>Vote for us and get exclusive in-game items!</p>
+            <a href="https://minecraftservers.org/vote/your-server" target="_blank">
+                <button class="vote-btn">Vote Now</button>
+            </a>
+        </div>
+        <div class="vote-card">
+            <i class="fa-solid fa-star"></i>
+            <h2>Planet Minecraft</h2>
+            <p>Help us climb the ranks and unlock special perks!</p>
+            <a href="https://planetminecraft.com/server/your-server/vote/" target="_blank">
+                <button class="vote-btn">Vote Now</button>
+            </a>
+        </div>
+        <div class="vote-card">
+            <i class="fa-solid fa-trophy"></i>
+            <h2>TopG.org</h2>
+            <p>Every vote counts! Get bonus rewards for voting daily.</p>
+            <a href="https://topg.org/minecraft-servers/server-123456" target="_blank">
+                <button class="vote-btn">Vote Now</button>
+            </a>
+        </div>
+    </div>
+    <div class="footer">
+        &copy; 2024 Your Minecraft Server | Designed with <i class="fa-solid fa-heart" style="color:#00ffe7;"></i>
+    </div>
+</body>
+</html>
